@@ -1,0 +1,33 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: bank_rest
+  datasource:
+    url: jdbc:postgresql://localhost:5432/bank_rest
+    username: aleksei
+    password: postgres
+    hikari:
+      connection-timeout: 30000
+  jpa:
+    generate-ddl: false
+    open-in-view: false
+
+  liquibase:
+    change-log: classpath:db/changelog-master.xml
+    enabled: true
+
+logging:
+  level:
+    org.springdoc: DEBUG
+    ru.test.bank_rest: DEBUG
+    org.springframework.web: DEBUG
+
+    
+jwt:
+  token:
+   secret: jwtappdemo
+   expired: 3600000
+  refresh-token:
+    expired: 86400000
